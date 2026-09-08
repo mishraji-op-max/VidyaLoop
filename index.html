@@ -471,7 +471,7 @@ async function persistUser(){
   if(!state.user) return;
   const u = state.user;
   const record = {
-    name:u.name, fullName:u.fullName || u.name, username:u.username || u.name, class:u.class, board:u.board, bio:u.bio,
+    name:u.name, fullName:u.fullName || u.name, username:u.username || u.name, email:u.email || "", class:u.class, board:u.board, bio:u.bio,
     // In real-backend mode, Reward Points live only in Supabase. Never write a
     // stale frontend points value back into the KV account record.
     ...(usingRealBackend ? {} : {points:u.points}),
@@ -788,7 +788,8 @@ const state = {
   adminSubs: null,
   adminTx: null,
   answerHelpfulVotes: {},
-  answerNotHelpfulVotes: {}
+  answerNotHelpfulVotes: {},
+  emailMigrationPending: false
 };
 /* Admin-configurable platform rules — wired into real logic below, not just displayed */
 const ADMIN_CONFIG = {
@@ -873,7 +874,7 @@ async function establishSession(name, cls, board, saved, isOwner, loginMeta, acc
     id: loginMeta.authUserId || uid("u"), name, username: loginMeta.username || saved?.username || name, fullName: saved?.fullName || name, class: saved?.class || Number(cls) || 9, board: board||saved?.board||"CBSE",
     accountType: accountType || saved?.accountType || "student",
     subjects: SUBJECTS.slice(0,4), bio: saved?.bio || "", avatarColor: colorFor(name||"A"),
-    points: usingRealBackend ? 0 : (saved?.points ?? 50), reputation: saved?.reputation ?? 50, level: saved?.level || "New Member",
+    points: usingRealBackend ? 0 : (saved?.points ?? 50), email: loginMeta.email || saved?.email || "", reputation: saved?.reputation ?? 50, level: saved?.level || "New Member",
     badges: saved?.badges || [], isOwner,
     uploaded: saved?.uploaded || [], purchased: saved?.purchased || [], saved: saved?.saved || [],
     asked: saved?.asked || [], answeredIds: saved?.answeredIds || [], ratedResources: saved?.ratedResources || [],
@@ -1065,6 +1066,69 @@ async function fetchAccountData(authUserId){
   };
 }
 
+function toggleSignupStudentFields(){
+  const type = document.querySelector('input[name="signupAccountType"]:checked')?.value || "student";
+  const wrap = document.getElementById("signupStudentFields");
+  if(wrap) wrap.style.display = type === "store_owner" ? "none" : "grid";
+}
+window.toggleSignupStudentFields = toggleSignupStudentFields;
+
+async function signInWithGoogle(){
+  if(!usingRealBackend || !sb){
+    toast("Google Sign-In is unavailable until Supabase is connected.");
+    return;
+  }
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  if(error){
+    console.error("Google Sign-In failed:", error);
+    toast("Google Sign-In failed: "+error.message);
+  }
+}
+window.signInWithGoogle = signInWithGoogle;
+
+async function migrateAuthEmail(authUser, username, saved){
+  if(!usingRealBackend || !authUser?.id) return true;
+  const currentEmail = (authUser.email || "").trim().toLowerCase();
+  if(currentEmail && !currentEmail.endsWith("@vidyaloop.local")) return true;
+
+  const existingEmail = (saved?.email || "").trim().toLowerCase();
+  const email = window.prompt("This existing VidyaLoop account still uses a temporary login email.\n\nEnter the real email address you want to attach to this account:");
+  if(email === null) return false;
+  const realEmail = email.trim().toLowerCase();
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(realEmail)){
+    toast("Please enter a valid email address.");
+    return false;
+  }
+  if(realEmail.endsWith("@vidyaloop.local")){
+    toast("Please enter your real email address, not a VidyaLoop temporary address.");
+    return false;
+  }
+
+  const { data, error } = await sb.auth.updateUser({ email: realEmail });
+  if(error){
+    console.error("Real email migration failed:", error);
+    toast("Couldn't update your email: "+error.message);
+    return false;
+  }
+
+  state.emailMigrationPending = true;
+  if(state.user) state.user.email = realEmail;
+  if(saved){
+    saved.email = realEmail;
+    await Store.set(userKey(username), JSON.stringify(saved), true);
+  }
+
+  if(data?.user?.email === realEmail){
+    toast("Your real email is now attached to this account.");
+  }else{
+    toast("Verification email sent. Verify it to finish adding this email.");
+  }
+  return true;
+}
+
 async function doLogin(){
   const username = (document.getElementById("loginName").value || "").trim();
   const cls = document.getElementById("loginClass").value;
@@ -1081,7 +1145,10 @@ async function doLogin(){
   if(saved && saved.status==="suspended"){ toast("This account has been suspended by an admin."); return; }
 
   if(usingRealBackend){
-    const { data: authData, error } = await sb.auth.signInWithPassword({ email: slugEmail(username), password: pass });
+    // Existing accounts use their stored real email after migration; old accounts
+    // continue using the temporary username-derived address for the first migration.
+    const authEmail = (saved?.email && !saved.email.endsWith("@vidyaloop.local")) ? saved.email : slugEmail(username);
+    const { data: authData, error } = await sb.auth.signInWithPassword({ email: authEmail, password: pass });
     if(error){
       toast(saved ? "Incorrect password." : "No account found with that username yet — please sign up first.");
       return;
@@ -1095,6 +1162,7 @@ async function doLogin(){
       return;
     }
     if(profileMatch.status==="suspended"){ await sb.auth.signOut(); toast("This account has been suspended by an admin."); return; }
+
     const acct = await fetchAccountData(authUserId);
     isOwner = isOwner || acct.isAdminFlag || profileMatch.is_admin === true;
     const merged = mergeAccountData(saved, acct);
@@ -1105,7 +1173,16 @@ async function doLogin(){
     merged.streak = profileMatch.streak ?? merged.streak;
     merged.username = username;
     merged.fullName = profileMatch.name || username;
+    merged.email = authData.user.email || saved?.email || "";
+
     establishSession(merged.fullName, merged.class ?? cls, merged.board||saved?.board, merged, isOwner, {passwordHash:null, authUserId, username}, profileMatch.account_type || acct.accountType);
+
+    // First successful login with the existing temporary auth address triggers
+    // the one-time real-email migration requested by the site owner.
+    if((authData.user.email || "").toLowerCase().endsWith("@vidyaloop.local")){
+      await migrateAuthEmail(authData.user, username, merged);
+      await persistUser();
+    }
     return;
   }
 
@@ -1116,6 +1193,7 @@ async function doLogin(){
   }
   establishSession(saved.fullName || saved.name || username, saved.class ?? cls, saved.board, saved, isOwner, {passwordHash: saved.passwordHash, username}, saved.accountType);
 }
+window.migrateAuthEmail = migrateAuthEmail;
 window.doLogin = doLogin;
 
 function mergeAccountData(kvSaved, acct){
@@ -1131,14 +1209,19 @@ function mergeAccountData(kvSaved, acct){
 async function doSignup(){
   const username = (document.getElementById("signupName").value || "").trim();
   const fullName = (document.getElementById("signupFullName").value || "").trim();
+  const email = (document.getElementById("signupEmail").value || "").trim().toLowerCase();
   const name = fullName;
-  const cls = document.getElementById("signupClass").value;
-  const board = document.getElementById("signupBoard").value;
-  const pass = document.getElementById("signupPass").value;
   const accountType = document.querySelector('input[name="signupAccountType"]:checked')?.value || "student";
+  const classField = document.getElementById("signupClass");
+  const boardField = document.getElementById("signupBoard");
+  const cls = classField ? classField.value : "";
+  const board = boardField ? boardField.value : "";
+  const pass = document.getElementById("signupPass").value;
   const ownerPass = document.getElementById("signupOwnerPass") ? document.getElementById("signupOwnerPass").value : "";
   if(!fullName){ toast("Please enter your full name."); return; }
   if(!username){ toast("Please choose a username."); return; }
+  if(!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){ toast("Please enter a valid email address."); return; }
+  if(email.endsWith("@vidyaloop.local")){ toast("Please use your real email address."); return; }
   const usernameError = validateUsername(username);
   if(usernameError){ toast(usernameError); return; }
   if(!pass || pass.length<6){ toast("Please choose a password of at least 6 characters."); return; }
@@ -1160,7 +1243,7 @@ async function doSignup(){
     // The trigger keeps the real full name in profiles.name. Username is kept
     // in auth metadata and the per-user kv record, so no schema migration is needed.
     const { data: authData, error } = await sb.auth.signUp({
-      email: slugEmail(username), password: pass,
+      email, password: pass,
       options: { data: { name: fullName, username, full_name: fullName, account_type: accountType } }
     });
     if(error){
@@ -1177,7 +1260,14 @@ async function doSignup(){
     const merged = mergeAccountData(saved, acct);
     merged.username = username;
     merged.fullName = fullName;
+    merged.email = email;
+    merged.accountType = accountType;
     establishSession(fullName, cls, board, merged, isOwner, {passwordHash:null, authUserId, username}, accountType);
+    if(authData.session){
+      await persistUser();
+    }else{
+      toast("Account created. Check your email to verify it, then log in with your username and password.");
+    }
     return;
   }
 
@@ -2199,6 +2289,8 @@ function viewLogin(){
     <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Your password" onkeydown="if(event.key==='Enter') doLogin()"></div>
     <div id="loginOwnerWrap" style="display:none;"><div class="field"><label>Owner passcode</label><input id="loginOwnerPass" type="password" placeholder="Owner passcode" onkeydown="if(event.key==='Enter') doLogin()"></div></div>
     <button class="btn btn-primary btn-block" type="button" onclick="doLogin()">Log in</button>
+    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;"><span style="height:1px;background:var(--border);flex:1;"></span>OR<span style="height:1px;background:var(--border);flex:1;"></span></div>
+    <button class="btn btn-outline btn-block" type="button" onclick="signInWithGoogle()">Continue with Google</button>
     <p class="small muted" style="text-align:center; margin-top:16px;">Don't have an account yet? <a href="#" onclick="event.preventDefault(); nav('signup')" style="color:var(--violet2); font-weight:600;">Sign up</a></p>
   </div></div>`;
 }
@@ -2209,20 +2301,23 @@ function viewSignup(){
     <p class="muted small" style="text-align:center; margin-bottom:22px;">Join the loop — create, help, and earn.</p>
     <div class="field"><label>Full Name</label><input id="signupFullName" placeholder="e.g. Meera Iyer"></div>
     <div class="field"><label>Username</label><input id="signupName" placeholder="e.g. MeeraIyer" oninput="checkOwnerReveal('signup')"></div>
+    <div class="field"><label>Email Address</label><input id="signupEmail" type="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter') doSignup()"></div>
     <div class="field">
       <label>I am signing up as</label>
       <div style="display:flex; gap:10px;">
-        <label style="flex:1; display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:10px; padding:11px 13px; cursor:pointer;"><input type="radio" name="signupAccountType" value="student" checked> Student</label>
-        <label style="flex:1; display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:10px; padding:11px 13px; cursor:pointer;"><input type="radio" name="signupAccountType" value="store_owner"> Store Owner</label>
+        <label style="flex:1; display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:10px; padding:11px 13px; cursor:pointer;"><input type="radio" name="signupAccountType" value="student" checked onchange="toggleSignupStudentFields()"> Student</label>
+        <label style="flex:1; display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:10px; padding:11px 13px; cursor:pointer;"><input type="radio" name="signupAccountType" value="store_owner" onchange="toggleSignupStudentFields()"> Store Owner</label>
       </div>
     </div>
-    <div class="formrow">
+    <div class="formrow" id="signupStudentFields">
       <div class="field"><label>Class</label><select id="signupClass">${CLASSES.map(c=>`<option value="${c}">Class ${c}</option>`).join("")}</select></div>
       <div class="field"><label>Board</label><select id="signupBoard"><option>CBSE</option><option>ICSE</option><option>State Board</option></select></div>
     </div>
     <div id="signupOwnerWrap" style="display:none;"><div class="field"><label>Owner passcode</label><input id="signupOwnerPass" type="password" placeholder="Owner passcode" onkeydown="if(event.key==='Enter') doSignup()"></div></div>
     <div class="field"><label>Password</label><input id="signupPass" type="password" placeholder="Create a password" onkeydown="if(event.key==='Enter') doSignup()"></div>
     <button class="btn btn-primary btn-block" type="button" onclick="doSignup()">Create account</button>
+    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;"><span style="height:1px;background:var(--border);flex:1;"></span>OR<span style="height:1px;background:var(--border);flex:1;"></span></div>
+    <button class="btn btn-outline btn-block" type="button" onclick="signInWithGoogle()">Continue with Google</button>
     <p class="small muted" style="text-align:center; margin-top:16px;">We only collect what's needed to personalise your dashboard. <a href="#" onclick="event.preventDefault(); nav('login')" style="color:var(--violet2); font-weight:600;">Already have an account?</a></p>
   </div></div>`;
 }
@@ -3119,6 +3214,7 @@ async function restoreSupabaseSession(){
       reputation: acct.reputation ?? kvSaved?.reputation,
       points: acct.points ?? kvSaved?.points,
       streak: acct.streak ?? kvSaved?.streak,
+      email: authUser.email || kvSaved?.email || "",
       is_admin: profile.is_admin === true
     };
     const name = saved.name;
@@ -3126,7 +3222,7 @@ async function restoreSupabaseSession(){
     saved.username = username;
     const isOwner = profile.is_admin === true || resolveIsOwner(name, "") || resolveIsOwner(username, "");
     establishSession(name, saved.class, saved.board, saved, isOwner,
-      {passwordHash:null, authUserId:authUser.id, username}, saved.accountType);
+      {passwordHash:null, authUserId:authUser.id, username, email:authUser.email || saved.email || ""}, saved.accountType);
     return true;
   }catch(e){
     console.error("Session restore failed:", e);
