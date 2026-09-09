@@ -1134,6 +1134,21 @@ async function doLogin(){
     const authEmail = (saved?.email && !saved.email.endsWith("@vidyaloop.local")) ? saved.email : slugEmail(username);
     const { data: authData, error } = await sb.auth.signInWithPassword({ email: authEmail, password: pass });
     if(error){
+      console.error("Login failed:", error);
+      if(/email not confirmed/i.test(error.message || "")){
+        const resendEmail = saved?.email && !saved.email.endsWith("@vidyaloop.local") ? saved.email : null;
+        if(resendEmail){
+          try{
+            await sb.auth.resend({ type:"signup", email:resendEmail, options:{ emailRedirectTo: window.location.origin + window.location.pathname } });
+            toast("Your email is not verified yet. We sent the verification email again to "+resendEmail+".");
+          }catch(resendError){
+            toast("Your email is not verified yet. Please use the signup page to resend the verification email.");
+          }
+        }else{
+          toast("Your email is not verified yet. Please verify it before logging in.");
+        }
+        return;
+      }
       toast(saved ? "Incorrect password." : "No account found with that username yet — please sign up first.");
       return;
     }
@@ -1226,9 +1241,13 @@ async function doSignup(){
     }
     // The trigger keeps the real full name in profiles.name. Username is kept
     // in auth metadata and the per-user kv record, so no schema migration is needed.
+    const redirectTo = window.location.origin + window.location.pathname;
     const { data: authData, error } = await sb.auth.signUp({
       email, password: pass,
-      options: { data: { name: fullName, username, full_name: fullName, account_type: accountType } }
+      options: {
+        data: { name: fullName, username, full_name: fullName, account_type: accountType },
+        emailRedirectTo: redirectTo
+      }
     });
     if(error){
       if(/already registered|already exists/i.test(error.message)){ toast("That username is already taken — please choose another."); return; }
@@ -1250,6 +1269,9 @@ async function doSignup(){
     if(authData.session){
       await persistUser();
     }else{
+      // With Confirm Email enabled, Supabase intentionally returns no session
+      // until the user confirms the email. The confirmation is normally a link;
+      // the Resend button below can be used if the message is delayed.
       toast("Account created. Check your email to verify it, then log in with your username and password.");
     }
     return;
@@ -1346,14 +1368,28 @@ window.redeemProduct = redeemProduct;
 
 /* ---------------- STORE OWNER MARKETPLACE ---------------- */
 async function loadMyStore(){
-  if(!usingRealBackend || !state.user?._authUserId) return;
-  const { data: store } = await sb.from("stores").select("*").eq("owner_id", state.user._authUserId).maybeSingle();
-  state.myStore = store || null;
-  if(store){
-    const { data: products } = await sb.from("products").select("*").eq("store_id", store.id).order("created_at",{ascending:false});
-    state.myProducts = products || [];
-  } else {
+  if(!usingRealBackend || !state.user) return;
+  try{
+    const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+    if(sessionError) throw sessionError;
+    const ownerId = sessionData?.session?.user?.id || state.user._authUserId;
+    if(!ownerId){ state.myStore = null; state.myProducts = []; return render(); }
+    state.user._authUserId = ownerId;
+    const { data: store, error: storeError } = await sb.from("stores").select("*").eq("owner_id", ownerId).maybeSingle();
+    if(storeError) throw storeError;
+    state.myStore = store || null;
+    if(store){
+      const { data: products, error: productError } = await sb.from("products").select("*").eq("store_id", store.id).order("created_at",{ascending:false});
+      if(productError) throw productError;
+      state.myProducts = products || [];
+    } else {
+      state.myProducts = [];
+    }
+  }catch(e){
+    console.error("Store dashboard load failed:", e);
+    state.myStore = null;
     state.myProducts = [];
+    toast("Couldn't load your store data. Please refresh and log in again.");
   }
   render();
 }
@@ -1361,28 +1397,57 @@ window.loadMyStore = loadMyStore;
 
 async function saveStoreProfile(){
   if(!usingRealBackend) return toast("Connect Supabase to save your store profile.");
-  const name = document.getElementById("storeName").value.trim();
-  const description = document.getElementById("storeDescription").value.trim();
-  const location = document.getElementById("storeLocation").value.trim();
-  const contact = document.getElementById("storeContact").value.trim();
+  const name = document.getElementById("storeName")?.value.trim() || "";
+  const description = document.getElementById("storeDescription")?.value.trim() || "";
+  const location = document.getElementById("storeLocation")?.value.trim() || "";
+  const contact = document.getElementById("storeContact")?.value.trim() || "";
   if(!name) return toast("Please give your store a name.");
-  const row = { owner_id: state.user._authUserId, name, description, location, contact };
-  let result;
-  if(state.myStore){
-    result = await sb.from("stores").update(row).eq("id", state.myStore.id).select().maybeSingle();
-  } else {
-    result = await sb.from("stores").insert(row).select().maybeSingle();
+
+  // Use the live Supabase session as the source of truth. This prevents a
+  // stale frontend state from sending a missing/invalid owner_id to RLS.
+  let ownerId = state.user?._authUserId || null;
+  try{
+    const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+    if(sessionError) throw sessionError;
+    ownerId = sessionData?.session?.user?.id || ownerId;
+  }catch(e){
+    console.error("Store session check failed:", e);
+    return toast("Your login session could not be verified. Please log in again.");
   }
-  if(result.error) return toast("Couldn't save store: "+result.error.message);
+  if(!ownerId){
+    return toast("Please verify your email and log in again before creating a store.");
+  }
+  if(state.user) state.user._authUserId = ownerId;
+
+  const row = { owner_id: ownerId, name, description, location, contact };
+  let result;
+  try{
+    if(state.myStore?.id){
+      result = await sb.from("stores").update(row).eq("id", state.myStore.id).select("*").maybeSingle();
+    } else {
+      result = await sb.from("stores").insert(row).select("*").single();
+    }
+  }catch(e){
+    console.error("Store save request failed:", e);
+    return toast("Couldn't save store: network request failed. Please refresh and log in again.");
+  }
+  if(result?.error){
+    console.error("Store save failed:", result.error);
+    return toast("Couldn't save store: "+result.error.message);
+  }
+  if(!result?.data){
+    return toast("Couldn't save store: Supabase returned no store record.");
+  }
   state.myStore = result.data;
+
   const logoInput = document.getElementById("storeLogoFile");
   const logoFile = logoInput && logoInput.files && logoInput.files[0];
   if(logoFile){
     toast("Uploading logo...");
     const logoUrl = await uploadStoreLogo(state.myStore.id, logoFile);
     if(logoUrl){
-      await sb.from("stores").update({ logo_url: logoUrl }).eq("id", state.myStore.id);
-      state.myStore.logo_url = logoUrl;
+      const { error: logoError } = await sb.from("stores").update({ logo_url: logoUrl }).eq("id", state.myStore.id);
+      if(!logoError) state.myStore.logo_url = logoUrl;
     }
   }
   toast("Store profile saved.");
@@ -2276,6 +2341,28 @@ function viewLogin(){
     <p class="small muted" style="text-align:center; margin-top:16px;">Don't have an account yet? <a href="#" onclick="event.preventDefault(); nav('signup')" style="color:var(--violet2); font-weight:600;">Sign up</a></p>
   </div></div>`;
 }
+async function resendSignupConfirmation(){
+  if(!usingRealBackend || !sb) return toast("Connect Supabase to resend the verification email.");
+  const email = (document.getElementById("signupEmail")?.value || "").trim().toLowerCase();
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Please enter a valid email address first.");
+  try{
+    const { error } = await sb.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: window.location.origin + window.location.pathname }
+    });
+    if(error){
+      console.error("Resend signup email failed:", error);
+      return toast("Couldn't resend verification email: "+error.message);
+    }
+    toast("Verification email sent again. Check your inbox and spam folder.");
+  }catch(e){
+    console.error("Resend signup email request failed:", e);
+    toast("Couldn't resend verification email. Please try again in a moment.");
+  }
+}
+window.resendSignupConfirmation = resendSignupConfirmation;
+
 function viewSignup(){
   return `${navBar()}<div class="authwrap"><div class="card authcard">
     <div style="text-align:center; margin-bottom:6px;">${loopIcon(40)}</div>
@@ -2298,6 +2385,7 @@ function viewSignup(){
     <div id="signupOwnerWrap" style="display:none;"><div class="field"><label>Owner passcode</label><input id="signupOwnerPass" type="password" placeholder="Owner passcode" onkeydown="if(event.key==='Enter') doSignup()"></div></div>
     <div class="field"><label>Password</label><input id="signupPass" type="password" placeholder="Create a password" onkeydown="if(event.key==='Enter') doSignup()"></div>
     <button class="btn btn-primary btn-block" type="button" onclick="doSignup()">Create account</button>
+    <button class="btn btn-outline btn-block" type="button" style="margin-top:8px;" onclick="resendSignupConfirmation()">Resend verification email</button>
     <p class="small muted" style="text-align:center; margin-top:16px;">We only collect what's needed to personalise your dashboard. <a href="#" onclick="event.preventDefault(); nav('login')" style="color:var(--violet2); font-weight:600;">Already have an account?</a></p>
   </div></div>`;
 }
