@@ -1098,7 +1098,7 @@ async function migrateAuthEmail(authUser, username, saved){
   const email = window.prompt("This existing VidyaLoop account still uses a temporary login email.\n\nEnter the real email address you want to attach to this account:");
   if(email === null) return false;
   const realEmail = email.trim().toLowerCase();
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(realEmail)){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)){
     toast("Please enter a valid email address.");
     return false;
   }
@@ -1220,7 +1220,7 @@ async function doSignup(){
   const ownerPass = document.getElementById("signupOwnerPass") ? document.getElementById("signupOwnerPass").value : "";
   if(!fullName){ toast("Please enter your full name."); return; }
   if(!username){ toast("Please choose a username."); return; }
-  if(!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){ toast("Please enter a valid email address."); return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast("Please enter a valid email address."); return; }
   if(email.endsWith("@vidyaloop.local")){ toast("Please use your real email address."); return; }
   const usernameError = validateUsername(username);
   if(usernameError){ toast(usernameError); return; }
