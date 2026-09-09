@@ -1073,22 +1073,6 @@ function toggleSignupStudentFields(){
 }
 window.toggleSignupStudentFields = toggleSignupStudentFields;
 
-async function signInWithGoogle(){
-  if(!usingRealBackend || !sb){
-    toast("Google Sign-In is unavailable until Supabase is connected.");
-    return;
-  }
-  const { error } = await sb.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: window.location.origin + window.location.pathname }
-  });
-  if(error){
-    console.error("Google Sign-In failed:", error);
-    toast("Google Sign-In failed: "+error.message);
-  }
-}
-window.signInWithGoogle = signInWithGoogle;
-
 async function migrateAuthEmail(authUser, username, saved){
   if(!usingRealBackend || !authUser?.id) return true;
   const currentEmail = (authUser.email || "").trim().toLowerCase();
@@ -2289,8 +2273,6 @@ function viewLogin(){
     <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Your password" onkeydown="if(event.key==='Enter') doLogin()"></div>
     <div id="loginOwnerWrap" style="display:none;"><div class="field"><label>Owner passcode</label><input id="loginOwnerPass" type="password" placeholder="Owner passcode" onkeydown="if(event.key==='Enter') doLogin()"></div></div>
     <button class="btn btn-primary btn-block" type="button" onclick="doLogin()">Log in</button>
-    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;"><span style="height:1px;background:var(--border);flex:1;"></span>OR<span style="height:1px;background:var(--border);flex:1;"></span></div>
-    <button class="btn btn-outline btn-block" type="button" onclick="signInWithGoogle()">Continue with Google</button>
     <p class="small muted" style="text-align:center; margin-top:16px;">Don't have an account yet? <a href="#" onclick="event.preventDefault(); nav('signup')" style="color:var(--violet2); font-weight:600;">Sign up</a></p>
   </div></div>`;
 }
@@ -2316,8 +2298,6 @@ function viewSignup(){
     <div id="signupOwnerWrap" style="display:none;"><div class="field"><label>Owner passcode</label><input id="signupOwnerPass" type="password" placeholder="Owner passcode" onkeydown="if(event.key==='Enter') doSignup()"></div></div>
     <div class="field"><label>Password</label><input id="signupPass" type="password" placeholder="Create a password" onkeydown="if(event.key==='Enter') doSignup()"></div>
     <button class="btn btn-primary btn-block" type="button" onclick="doSignup()">Create account</button>
-    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;"><span style="height:1px;background:var(--border);flex:1;"></span>OR<span style="height:1px;background:var(--border);flex:1;"></span></div>
-    <button class="btn btn-outline btn-block" type="button" onclick="signInWithGoogle()">Continue with Google</button>
     <p class="small muted" style="text-align:center; margin-top:16px;">We only collect what's needed to personalise your dashboard. <a href="#" onclick="event.preventDefault(); nav('login')" style="color:var(--violet2); font-weight:600;">Already have an account?</a></p>
   </div></div>`;
 }
