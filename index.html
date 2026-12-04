@@ -47,7 +47,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:7px;height:7px;}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:999px;}
 .navlinks{scrollbar-width:none; min-width:0;}
 .navlinks::-webkit-scrollbar{display:none;}
-
 /* Subtle professional background */
 #neonbg{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
 .blob{position:absolute; border-radius:50%; filter:blur(120px); opacity:.18;}
@@ -58,11 +57,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:7px;height:7px;}
   linear-gradient(var(--border) 1px, transparent 1px),
   linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size:64px 64px; opacity:.25; mask-image:radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);}
-
 /* Layout */
 #app{position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column;}
 .wrap{max-width:1180px; margin:0 auto; padding:0 24px; width:100%;}
-
 /* Navbar */
 .navbar{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:var(--glass); border-bottom:1px solid var(--border);}
 .navinner{display:flex; align-items:center; gap:18px; padding:13px 24px; max-width:1180px; margin:0 auto;}
@@ -80,12 +77,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:7px;height:7px;}
 .avatar{width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12.5px; color:#fff; flex-shrink:0; cursor:pointer;}
 .stat-pill{display:flex; align-items:center; gap:6px; background:var(--surface2); border:1px solid var(--border); padding:5px 10px; border-radius:8px; font-size:12px; font-weight:600; color:var(--text);}
 .stat-pill span.lbl{color:var(--muted); font-weight:500;}
-
 /* SVG Icons */
 .svg-ic{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; display:inline-block; vertical-align:middle;}
 .svg-ic-lg{width:22px; height:22px;}
 .svg-ic-xl{width:32px; height:32px;}
-
 /* Dropdown */
 .dropdown{position:absolute; top:48px; right:0; width:320px; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); z-index:80; max-height:400px; overflow:auto; display:none;}
 .dropdown.open{display:block;}
@@ -93,7 +88,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:7px;height:7px;}
 .dropdown-item:last-child{border-bottom:none;}
 .dropdown-item .t{font-weight:600; margin-bottom:2px;}
 .dropdown-item .d{color:var(--muted); font-size:12px;}
-
 /* Cards */
 .card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;}
 .card-hover{transition:transform .16s ease, box-shadow .16s ease, border-color .16s;}
@@ -104,7 +98,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:7px;height:7px;}
 .grid.cols-4{grid-template-columns:repeat(4,1fr);}
 @media(max-width:900px){.grid.cols-3,.grid.cols-4{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:640px){.grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr;} .searchbox{display:none;}}
-
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius:9px; font-weight:600; font-size:13.5px; border:1px solid transparent; transition:all .15s;}
 .btn-primary{background:var(--violet); color:#fff; box-shadow:0 4px 14px -4px rgba(99,102,241,.55);}
 .btn-primary:hover{background:var(--violet2); transform:translateY(-1px);}
@@ -116,14 +109,12 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:7px;height:7px;}
 .btn:disabled{opacity:.45; cursor:not-allowed; transform:none !important;}
 .btn-danger{background:rgba(239,68,68,.12); color:var(--red); border-color:rgba(239,68,68,.3);}
 .btn-block{width:100%;}
-
 input,textarea,select{width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:9px; padding:10px 12px; color:var(--text); font-size:13.5px; font-family:inherit; outline:none; transition:border-color .15s;}
 input:focus,textarea:focus,select:focus{border-color:var(--violet);}
 label{font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:6px; display:block;}
 .field{margin-bottom:14px;}
 .formrow{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
 @media(max-width:640px){.formrow{grid-template-columns:1fr;}}
-
 .tag{display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; font-size:11px; font-weight:600; letter-spacing:.02em;}
 .tag-violet{background:rgba(99,102,241,.14); color:var(--violet2);}
 .tag-cyan{background:rgba(14,165,233,.14); color:var(--cyan);}
@@ -131,7 +122,6 @@ label{font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:6px; 
 .tag-amber{background:rgba(217,119,6,.14); color:var(--amber);}
 .tag-pink{background:rgba(236,72,153,.14); color:var(--pink);}
 .tag-muted{background:var(--surface3); color:var(--muted);}
-
 .pagewrap{padding:32px 0 80px;}
 .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
 .section-title h2{font-size:19px;}
@@ -139,10 +129,8 @@ label{font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:6px; 
 .muted{color:var(--muted);}
 .small{font-size:12.5px;}
 hr.div{border:none; border-top:1px solid var(--border); margin:20px 0;}
-
 .bar{height:7px; background:var(--surface3); border-radius:6px; overflow:hidden;}
 .bar > div{height:100%; border-radius:6px; background:var(--violet);}
-
 /* Landing */
 .hero{padding:84px 0 56px; text-align:center; position:relative;}
 .hero h1{font-size:50px; line-height:1.08; max-width:800px; margin:0 auto 18px;}
@@ -155,23 +143,19 @@ hr.div{border:none; border-top:1px solid var(--border); margin:20px 0;}
 .loopnode span{font-size:12px; font-weight:600; color:var(--muted); text-align:center;}
 .loopchevron{color:var(--muted2); font-size:16px; margin:0 -4px;}
 @media(max-width:900px){.loopchevron{display:none;}}
-
 /* Auth */
 .authwrap{min-height:calc(100vh - 70px); display:flex; align-items:center; justify-content:center; padding:40px 20px;}
 .authcard{width:100%; max-width:430px; padding:32px;}
-
 /* Dashboard stat cards */
 .statbig{display:flex; align-items:center; gap:14px;}
 .statbig .ic{width:44px; height:44px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
 .statbig .n{font-size:22px; font-weight:700; font-family:'JetBrains Mono',monospace;}
 .statbig .l{font-size:12px; color:var(--muted);}
-
 .quickgrid{display:grid; grid-template-columns:repeat(6,1fr); gap:12px;}
 @media(max-width:900px){.quickgrid{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:500px){.quickgrid{grid-template-columns:repeat(2,1fr);}}
 .qbtn{display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 8px; border-radius:12px; text-align:center; font-size:12.5px; font-weight:600; color:var(--text);}
 .qbtn .ic{color:var(--violet2);}
-
 /* Resource card */
 .rescard{display:flex; flex-direction:column; gap:10px; cursor:pointer;}
 .rescard .thumb{height:96px; border-radius:10px; background:var(--surface2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--violet2); position:relative;}
@@ -180,11 +164,9 @@ hr.div{border:none; border-top:1px solid var(--border); margin:20px 0;}
 .rescard .foot{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:8px; border-top:1px solid var(--border);}
 .score{font-family:'JetBrains Mono',monospace; font-weight:700;}
 .stars{color:var(--amber); font-size:12.5px;}
-
 /* Filters */
 .filterbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
 .filterbar select, .filterbar input{width:auto; min-width:130px;}
-
 /* Resource detail */
 .rdgrid{display:grid; grid-template-columns:1.6fr 1fr; gap:24px; align-items:start;}
 @media(max-width:900px){.rdgrid{grid-template-columns:1fr;}}
@@ -197,7 +179,6 @@ hr.div{border:none; border-top:1px solid var(--border); margin:20px 0;}
 .proscons li{padding-left:18px; position:relative;}
 .pros li::before{content:"+"; position:absolute; left:0; color:var(--green); font-weight:700;}
 .cons li::before{content:"–"; position:absolute; left:0; color:var(--red); font-weight:700;}
-
 /* Doubts */
 .doubtcard{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--border);}
 .doubtcard:last-child{border-bottom:none;}
@@ -209,7 +190,6 @@ hr.div{border:none; border-top:1px solid var(--border); margin:20px 0;}
 .answer-vote-btn{display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border:1px solid var(--border); border-radius:7px; background:var(--surface2); color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; transition:all .15s;}
 .answer-vote-btn:hover{border-color:var(--border2); color:var(--text);}
 .answer-vote-btn.voted{border-color:var(--violet); color:var(--violet2); background:rgba(99,102,241,.10);}
-
 /* Chat */
 .chatwin{display:flex; flex-direction:column; height:540px; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--surface);}
 .chatlog{flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:14px;}
@@ -220,59 +200,48 @@ hr.div{border:none; border-top:1px solid var(--border); margin:20px 0;}
 .suggestchips{display:flex; gap:8px; flex-wrap:wrap; padding:0 14px 12px;}
 .chip{background:var(--surface2); border:1px solid var(--border); padding:6px 12px; border-radius:8px; font-size:12px; font-weight:600; color:var(--text);}
 .chip:hover{border-color:var(--border2);}
-
 /* Focus */
 .timerCircle{width:220px; height:220px; border-radius:50%; border:3px solid var(--border); display:flex; align-items:center; justify-content:center; flex-direction:column; margin:0 auto; position:relative; background:conic-gradient(from -90deg, var(--violet) var(--pct,0%), transparent 0);}
 .timerCircle .inner{width:188px; height:188px; border-radius:50%; background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center;}
 .timerCircle .t{font-size:34px; font-weight:700; font-family:'JetBrains Mono',monospace;}
-
 /* Quiz */
 .qopt{display:block; padding:12px 14px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px; cursor:pointer; font-size:13.5px; transition:all .12s;}
 .qopt:hover{border-color:var(--border2);}
 .qopt.selected{border-color:var(--violet); background:rgba(99,102,241,.1);}
 .qopt.correct{border-color:var(--green); background:rgba(16,185,129,.1);}
 .qopt.incorrect{border-color:var(--red); background:rgba(239,68,68,.1);}
-
 /* Table */
 table{width:100%; border-collapse:collapse; font-size:13px;}
 th{text-align:left; color:var(--muted); font-weight:600; padding:10px 12px; border-bottom:1px solid var(--border); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em;}
 td{padding:12px; border-bottom:1px solid var(--border); vertical-align:middle;}
 tr:last-child td{border-bottom:none;}
-
 .tabbar{display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:20px; overflow-x:auto;}
 .tabbtn{padding:10px 16px; font-weight:600; font-size:13.5px; color:var(--muted); background:none; border:none; border-bottom:2px solid transparent; white-space:nowrap;}
 .tabbtn.active{color:var(--text); border-color:var(--violet);}
-
 .empty{text-align:center; padding:48px 20px; color:var(--muted);}
 .empty .ic{margin-bottom:10px; color:var(--muted2); display:flex; justify-content:center;}
-
 .toastwrap{position:fixed; bottom:24px; right:24px; z-index:200; display:flex; flex-direction:column; gap:10px;}
 .toast{background:var(--surface); border:1px solid var(--border2); border-radius:10px; padding:12px 16px; box-shadow:var(--shadow); font-size:13px; font-weight:500; animation:slidein .22s ease; max-width:320px;}
 @keyframes slidein{from{transform:translateX(24px); opacity:0} to{transform:translateX(0); opacity:1}}
-
 .footerbar{border-top:1px solid var(--border); padding:24px 0; text-align:center; color:var(--muted2); font-size:12.5px; margin-top:auto;}
 .trust{display:flex; gap:10px; align-items:flex-start; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:12.5px; color:var(--muted); line-height:1.5;}
 .status-dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px;}
 </style>
 </head>
 <body>
-
 <div id="neonbg">
   <div class="gridlines"></div>
   <div class="blob blob1"></div>
   <div class="blob blob2"></div>
 </div>
-
 <div id="app"></div>
 <div class="toastwrap" id="toastwrap"></div>
-
 <script>
 /* =========================================================
    VIDYALOOP — PROFESSIONAL EDITION
    Clean SVG icon system replacing informal emojis while
    preserving full Supabase + offline functionality.
 ========================================================= */
-
 const ICONS = {
   search: `<svg class="svg-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
   bell: `<svg class="svg-ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
@@ -316,7 +285,6 @@ function ic(name, cls=""){
   const s = ICONS[name] || ICONS.file;
   return cls ? s.replace('class="svg-ic"', `class="svg-ic ${cls}"`) : s;
 }
-
 /* ---------------- DATA LAYER ---------------- */
 const SUBJECTS = ["Mathematics","Physics","Chemistry","Biology","English","Social Science"];
 const CLASSES = [8,9,10,11,12];
@@ -326,22 +294,18 @@ function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
 function initials(name){ return name.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase(); }
 function colorFor(seed){ let h=0; for(const c of seed) h+=c.charCodeAt(0); return AVAT_COLORS[h%AVAT_COLORS.length]; }
 function timeAgo(ts){ const d=Math.floor((Date.now()-ts)/60000); if(d<1)return "just now"; if(d<60)return d+"m ago"; if(d<1440)return Math.floor(d/60)+"h ago"; return Math.floor(d/1440)+"d ago"; }
-
 let RESOURCES = [];
 let DOUBTS = [];
 let ADMIN_PENDING = [];
-
 const supabaseConfig = {
   url: "https://noksyofgrlqhzeukpbus.supabase.co",
   anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5va3N5b2ZncmxxaHpldWtwYnVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc1MTQ3ODYsImV4cCI6MjEwMzA5MDc4Nn0.YuTOFRdhKVF5orcIMgPE6Of07VtxCXdQT3flOy-T65c"
 };
-
 const PAYMENT_CONFIG = {
   razorpayKeyId: "YOUR_RAZORPAY_KEY_ID",
   createOrderUrl: "https://noksyofgrlqhzeukpbus.supabase.co/functions/v1/create-order",
   verifyPaymentUrl: "https://noksyofgrlqhzeukpbus.supabase.co/functions/v1/verify-payment"
 };
-
 let usingRealBackend = false;
 let sb = null;
 try{
@@ -352,7 +316,6 @@ try{
     usingRealBackend = true;
   }
 }catch(e){ console.error("Supabase init failed:", e); usingRealBackend = false; }
-
 const _memoryStore = { shared:{}, local:{} };
 const Store = {
   async get(key){
@@ -381,7 +344,6 @@ const Store = {
     return Object.keys(_memoryStore.shared).filter(k=>!prefix || k.startsWith(prefix));
   }
 };
-
 async function uploadFileToStorage(resId, file){
   if(!usingRealBackend) return null;
   const path = resId+"/"+file.name;
@@ -408,7 +370,6 @@ async function openResourceFile(id){
   window.open(url, "_blank", "noopener");
 }
 window.openResourceFile = openResourceFile;
-
 async function uploadStoreLogo(storeId, file){
   if(!usingRealBackend || !file) return null;
   const path = storeId+"/"+file.name;
@@ -425,7 +386,6 @@ async function uploadProductImage(productId, file){
   const { data } = sb.storage.from("product-images").getPublicUrl(path);
   return data.publicUrl;
 }
-
 function normalizeUsername(value){ return (value||"").trim().toLowerCase().replace(/\s+/g," "); }
 function validateUsername(value){
   const username = (value||"").trim();
@@ -437,7 +397,6 @@ function validateUsername(value){
 }
 function slugEmail(name){ return name.trim().toLowerCase().replace(/[^a-z0-9]+/g,".").replace(/^\.+|\.+$/g,"")+"@vidyaloop.local"; }
 function userKey(name){ return "user:"+normalizeUsername(name); }
-
 async function persistUser(){
   if(!state.user) return;
   const u = state.user;
@@ -460,7 +419,6 @@ async function persistUser(){
     await sb.from("profiles").update({ bio:u.bio, reputation:u.reputation, class:u.class, board:u.board, streak:u.streak }).eq("id", u._authUserId);
   }
 }
-
 async function persistCatalog(){
   if(usingRealBackend){
     await Store.set("platform:reports", JSON.stringify(ADMIN_REPORTS), true);
@@ -469,14 +427,12 @@ async function persistCatalog(){
   const data = { RESOURCES, DOUBTS, ADMIN_PENDING, ADMIN_REPORTS, REVIEWS };
   await Store.set("platform:catalog", JSON.stringify(data), true);
 }
-
 let _saveTimer = null;
 function scheduleSave(){
   if(!state.user) return;
   clearTimeout(_saveTimer);
   _saveTimer = setTimeout(()=>{ persistUser(); persistCatalog(); }, 600);
 }
-
 async function loadAllUsers(){
   if(usingRealBackend){
     const [profilesRes, pointsRes] = await Promise.all([
@@ -515,7 +471,6 @@ async function loadAllUsers(){
   render();
 }
 window.loadAllUsers = loadAllUsers;
-
 const OWNER_NAME = "Saksham Mishra";
 const OWNER_PASSCODE = "loop2026admin";
 function resolveIsOwner(name, passcode){
@@ -530,7 +485,6 @@ function checkOwnerReveal(which){
   wrap.style.display = match ? "block" : "none";
 }
 window.checkOwnerReveal = checkOwnerReveal;
-
 let ADMIN_REPORTS = [];
 let REVIEWS = {};
 const STORE_PRODUCTS = [
@@ -576,7 +530,6 @@ const QUESTION_BANKS = {
     {q:"Which of these is a renewable resource?", options:["Coal","Petroleum","Solar energy","Natural gas"], correct:2, topic:"Resources & Development"},
   ]
 };
-
 const KNOWLEDGE_BASE = [
   { keywords:["newton","force and law","laws of motion","inertia"], explanation:"Newton's three laws of motion: (1) An object stays at rest or in uniform motion unless acted on by an unbalanced force — this is inertia. (2) Force = mass × acceleration (F = ma). (3) For every action there's an equal and opposite reaction." },
   { keywords:["gravitation","gravity"], explanation:"Gravitation is the force of attraction between any two masses (F = Gm₁m₂/r²). It explains both free fall on Earth and planetary orbits." },
@@ -586,7 +539,6 @@ const KNOWLEDGE_BASE = [
   { keywords:["quadratic equation","quadratic formula"], explanation:"A quadratic equation takes the form ax² + bx + c = 0, solved via factoring or x = (-b ± √(b²-4ac)) / 2a." },
   { keywords:["photosynthesis","life process","nutrition in plant","respiration","excretion"], explanation:"Photosynthesis converts carbon dioxide and water into glucose and oxygen using sunlight energy captured by chlorophyll." }
 ];
-
 const AIService = {
   evaluateResource({title, description, pages, subject}){
     let score = 60;
@@ -628,9 +580,7 @@ const AIService = {
       const content = rawQ.replace(/^(summarize|summarise|explain this|tldr|tl;dr)[:\s]*/i,'');
       if(content.split(/\s+/).length < 15) return {text:"Please provide a longer passage to generate structured study notes.", resources:[]};
       const summary = AIService.summarize(content);
-      return {text:`Summary of provided material:
-
-${summary}`, resources:[]};
+      return {text:`Summary of provided material:\n${summary}`, resources:[]};
     }
     const looksLikeSearch = /class\s?\d|under\s?\d+|below\s?\d+|\d+\s?points?|cheapest|best rated|top rated|compare|find|search|notes? /.test(q);
     const looksLikeQuestion = /^(what|why|how|explain|define|when|who|where|which|tell me|is|are|can|does|do|difference between) /.test(q) || q.endsWith("?");
@@ -650,10 +600,7 @@ ${summary}`, resources:[]};
     pool=pool.sort((a,b)=>b.aiScore-a.aiScore).slice(0,3);
     if(!pool.length) return {text:`No approved resources found matching your criteria${note}.`, resources:[]};
     const top=pool[0];
-    return {text:`Recommended resource${note}:
-
-${top.title}
-AI Score: ${top.aiScore}/100 · Rating: ${top.rating}/5 · Price: ${top.price} pts`, resources:pool};
+    return {text:`Recommended resource${note}:\n${top.title}\nAI Score: ${top.aiScore}/100 · Rating: ${top.rating}/5 · Price: ${top.price} pts`, resources:pool};
   },
   generateQuiz(resource, count){
     const bank = QUESTION_BANKS[resource.subject] || QUESTION_BANKS.Mathematics;
@@ -663,7 +610,6 @@ AI Score: ${top.aiScore}/100 · Rating: ${top.rating}/5 · Price: ${top.price} p
     return qs.map((q,i)=>({...q, id:i}));
   }
 };
-
 /* ---------------- STATE ---------------- */
 const state = {
   theme: "dark",
@@ -693,7 +639,6 @@ const state = {
   answerNotHelpfulVotes: {},
   emailMigrationPending: false
 };
-
 const ADMIN_CONFIG = {
   answerReward: 5,
   acceptedBonus: 10,
@@ -703,7 +648,6 @@ const ADMIN_CONFIG = {
   autoApproveThreshold: 20,
   dailyPointCap: 40
 };
-
 function toast(msg){
   const wrap = document.getElementById("toastwrap");
   const el = document.createElement("div");
@@ -734,7 +678,6 @@ function grantPoints(amount, reason){
   addTx(reason + (granted<amount? " (daily limit applied)":""), granted);
   return granted;
 }
-
 /* ---------------- ROUTER ---------------- */
 function nav(route, params={}){
   if(["dashboard","marketplace","doubts","assistant","focus","library","seller","admin","profile","store","storeDashboard","storeMarketplace","premium","storeOrders"].includes(route) && !state.user){
@@ -755,7 +698,6 @@ function nav(route, params={}){
   else { render(); }
 }
 window.nav = nav;
-
 /* ---------------- AUTH & BACKEND ACTIONS ---------------- */
 async function hashPassword(pw){
   const enc = new TextEncoder().encode(pw||"");
@@ -801,7 +743,6 @@ async function establishSession(name, cls, board, saved, isOwner, loginMeta, acc
     await loadDoubtsFromDB();
   }
 }
-
 async function loadPointTransactions(){
   if(!usingRealBackend || !state.user?._authUserId) return;
   const { data, error } = await sb.from("reward_point_transactions").select("*")
@@ -811,7 +752,6 @@ async function loadPointTransactions(){
   render();
 }
 window.loadPointTransactions = loadPointTransactions;
-
 async function loadResourcesFromDB(){
   if(!usingRealBackend) return;
   const uidNow = state.user?._authUserId;
@@ -831,7 +771,6 @@ async function loadResourcesFromDB(){
   render();
 }
 window.loadResourcesFromDB = loadResourcesFromDB;
-
 async function loadPurchasedResources(){
   if(!usingRealBackend || !state.user?._authUserId) return;
   const uidNow = state.user._authUserId;
@@ -854,7 +793,6 @@ async function loadPurchasedResources(){
   if(state.route === "library") render();
 }
 window.loadPurchasedResources = loadPurchasedResources;
-
 function mapDbResource(r){
   return {
     id: r.id, title: r.title, creator: r.profiles?.name||"", creatorId: r.creator_id,
@@ -866,7 +804,6 @@ function mapDbResource(r){
     hasFile: r.has_file, fileName: r.file_name, fileType: r.file_type, fileUrl: r.file_url
   };
 }
-
 async function loadDoubtsFromDB(){
   if(!usingRealBackend) return;
   const { data: doubts, error } = await sb.from("doubts").select("*, profiles(name)").order("created_at",{ascending:false}).limit(100);
@@ -889,7 +826,6 @@ async function loadDoubtsFromDB(){
   render();
 }
 window.loadDoubtsFromDB = loadDoubtsFromDB;
-
 async function fetchAccountData(authUserId){
   if(!usingRealBackend) return {};
   const [profileRes, pointsRes] = await Promise.all([
@@ -903,14 +839,12 @@ async function fetchAccountData(authUserId){
     points: pointsRes.data ? pointsRes.data.balance : undefined
   };
 }
-
 function toggleSignupStudentFields(){
   const type = document.querySelector('input[name="signupAccountType"]:checked')?.value || "student";
   const wrap = document.getElementById("signupStudentFields");
   if(wrap) wrap.style.display = type === "store_owner" ? "none" : "grid";
 }
 window.toggleSignupStudentFields = toggleSignupStudentFields;
-
 async function doLogin(){
   const username = (document.getElementById("loginName").value || "").trim();
   const cls = document.getElementById("loginClass").value;
@@ -957,7 +891,6 @@ async function doLogin(){
   establishSession(saved.fullName || saved.name || username, saved.class ?? cls, saved.board, saved, isOwner, {passwordHash: saved.passwordHash, username}, saved.accountType);
 }
 window.doLogin = doLogin;
-
 function mergeAccountData(kvSaved, acct){
   const merged = {...(kvSaved||{})};
   if(acct.accountType) merged.accountType = acct.accountType;
@@ -967,7 +900,6 @@ function mergeAccountData(kvSaved, acct){
   if(acct.streak !== undefined && acct.streak !== null) merged.streak = acct.streak;
   return merged;
 }
-
 async function doSignup(){
   const username = (document.getElementById("signupName").value || "").trim();
   const fullName = (document.getElementById("signupFullName").value || "").trim();
@@ -1011,17 +943,14 @@ async function doSignup(){
   establishSession(fullName, cls, board, saved, isOwner, {passwordHash: hash}, accountType);
 }
 window.doSignup = doSignup;
-
 function logout(){ state.user=null; state.focus.active=false; state.subscription=null; state.myStore=null; state.myProducts=[]; clearInterval(state.focus.timer); if(usingRealBackend) sb.auth.signOut(); nav("landing"); }
 window.logout = logout;
-
 function toggleTheme(){
   state.theme = state.theme==="dark"?"light":"dark";
   document.documentElement.setAttribute("data-theme", state.theme);
   renderThemeIcon();
 }
 window.toggleTheme = toggleTheme;
-
 async function purchase(resId){
   const r = RESOURCES.find(x=>x.id===resId);
   const u = state.user;
@@ -1050,7 +979,6 @@ async function purchase(resId){
   render();
 }
 window.purchase = purchase;
-
 async function redeemProduct(prodId){
   const p = STORE_PRODUCTS.find(x=>x.id===prodId);
   const u = state.user;
@@ -1074,7 +1002,6 @@ async function redeemProduct(prodId){
   render();
 }
 window.redeemProduct = redeemProduct;
-
 async function loadMyStore(){
   if(!usingRealBackend || !state.user) return;
   try{
@@ -1092,7 +1019,6 @@ async function loadMyStore(){
   render();
 }
 window.loadMyStore = loadMyStore;
-
 async function saveStoreProfile(){
   if(!usingRealBackend) return toast("Connect Supabase to save your store profile.");
   const name = document.getElementById("storeName")?.value.trim() || "";
@@ -1122,7 +1048,6 @@ async function saveStoreProfile(){
   render();
 }
 window.saveStoreProfile = saveStoreProfile;
-
 async function addProduct(){
   if(!usingRealBackend) return toast("Connect Supabase to add products.");
   if(!state.myStore) return toast("Create your store profile first.");
@@ -1142,20 +1067,17 @@ async function addProduct(){
   loadMyStore();
 }
 window.addProduct = addProduct;
-
 async function toggleProductAvailability(prodId, current){
   await sb.from("products").update({ available: !current }).eq("id", prodId);
   loadMyStore();
 }
 window.toggleProductAvailability = toggleProductAvailability;
-
 async function deleteProduct(prodId){
   await sb.from("products").delete().eq("id", prodId);
   toast("Listing removed.");
   loadMyStore();
 }
 window.deleteProduct = deleteProduct;
-
 async function loadStoreMarketplace(){
   if(!usingRealBackend){ state.storeMarketAll = []; render(); return; }
   const { data: products } = await sb.from("products").select("*, stores(name, location)").eq("available", true).order("created_at",{ascending:false});
@@ -1163,7 +1085,6 @@ async function loadStoreMarketplace(){
   render();
 }
 window.loadStoreMarketplace = loadStoreMarketplace;
-
 async function loadPricing(){
   if(!usingRealBackend) return;
   const { data } = await sb.from("admin_config").select("value").eq("key","pricing").maybeSingle();
@@ -1185,7 +1106,6 @@ async function saveAdminPricing(){
   render();
 }
 window.saveAdminPricing = saveAdminPricing;
-
 async function redeemPromoCode(){
   if(!usingRealBackend) return toast("Connect Supabase to redeem promo codes.");
   if(!state.user?._authUserId) return nav("login");
@@ -1205,7 +1125,6 @@ async function redeemPromoCode(){
   render();
 }
 window.redeemPromoCode = redeemPromoCode;
-
 async function loadPromoAdminData(){
   if(!usingRealBackend){ state.promoCodes = []; state.redemptions = []; render(); return; }
   const [codesRes, redRes, profilesRes] = await Promise.all([
@@ -1220,7 +1139,6 @@ async function loadPromoAdminData(){
   render();
 }
 window.loadPromoAdminData = loadPromoAdminData;
-
 async function createPromoCode(){
   if(!usingRealBackend) return toast("Connect Supabase to create promo codes.");
   const code = (document.getElementById("newPromoCode")?.value || "").trim().toUpperCase();
@@ -1250,14 +1168,12 @@ async function createPromoCode(){
   await loadPromoAdminData();
 }
 window.createPromoCode = createPromoCode;
-
 async function togglePromoActive(id, current){
   await sb.from("promo_codes").update({active: !current}).eq("id", id);
   toast(!current ? "Promo code enabled." : "Promo code disabled.");
   loadPromoAdminData();
 }
 window.togglePromoActive = togglePromoActive;
-
 async function deletePromoCode(id){
   if(!confirm("Delete this promo code?")) return;
   await sb.from("promo_codes").delete().eq("id", id);
@@ -1265,7 +1181,6 @@ async function deletePromoCode(id){
   loadPromoAdminData();
 }
 window.deletePromoCode = deletePromoCode;
-
 async function loadAdminStores(){
   if(!usingRealBackend) return;
   const { data } = await sb.from("stores").select("*, profiles(name)").order("created_at",{ascending:false});
@@ -1273,10 +1188,8 @@ async function loadAdminStores(){
   render();
 }
 window.loadAdminStores = loadAdminStores;
-
 async function loadAdminSubs(){ state.adminSubs = []; state.adminTx = []; render(); }
 window.loadAdminSubs = loadAdminSubs;
-
 function toggleSave(resId){
   const u=state.user; if(!u) return nav("login");
   const i = u.saved.indexOf(resId);
@@ -1284,13 +1197,11 @@ function toggleSave(resId){
   render();
 }
 window.toggleSave = toggleSave;
-
 function reportItem(kind, id, title){
   ADMIN_REPORTS.unshift({id:uid("rep"), kind, refId:id, title, reason:"Flagged for moderation", ts:Date.now(), status:"open"});
   toast("Item reported for moderation review.");
 }
 window.reportItem = reportItem;
-
 async function doAskDoubt(){
   const title = document.getElementById("doubtTitle").value;
   const body = document.getElementById("doubtBody").value;
@@ -1316,7 +1227,6 @@ async function doAskDoubt(){
   nav("doubtDetail",{id:d.id});
 }
 window.doAskDoubt = doAskDoubt;
-
 async function submitAnswer(doubtId){
   const el = document.getElementById("answerBody_"+doubtId);
   const body = el ? el.value : "";
@@ -1342,7 +1252,6 @@ async function submitAnswer(doubtId){
   render();
 }
 window.submitAnswer = submitAnswer;
-
 async function acceptAnswer(doubtId, ansId){
   const d = DOUBTS.find(x=>x.id===doubtId);
   d.answers.forEach(a=>a.accepted = a.id===ansId);
@@ -1368,7 +1277,6 @@ async function acceptAnswer(doubtId, ansId){
   render();
 }
 window.acceptAnswer = acceptAnswer;
-
 async function saveAnswerVote(ansId, field, value){
   if(!usingRealBackend) return true;
   const { error } = await sb.from("doubt_answers").update({ [field]: value }).eq("id", ansId);
@@ -1392,7 +1300,6 @@ async function markHelpful(doubtId, ansId){
   render();
 }
 window.markHelpful = markHelpful;
-
 async function markNotHelpful(doubtId, ansId){
   if(!state.user) return nav("login");
   const d = DOUBTS.find(x=>x.id===doubtId);
@@ -1411,7 +1318,6 @@ async function markNotHelpful(doubtId, ansId){
   render();
 }
 window.markNotHelpful = markNotHelpful;
-
 function sendChat(e){
   if(e) e.preventDefault();
   const input = document.getElementById("chatInput");
@@ -1429,7 +1335,6 @@ function sendChat(e){
 window.sendChat = sendChat;
 function chipQuery(q){ document.getElementById("chatInput").value=q; sendChat(); }
 window.chipQuery = chipQuery;
-
 /* Focus Mode */
 function startFocus(subject){
   state.focus.active = true; state.focus.paused=false; state.focus.startedAt = Date.now(); state.focus.elapsed = 0; state.focus.subject = subject||"General";
@@ -1462,7 +1367,6 @@ async function endFocus(){
   render();
 }
 window.endFocus = endFocus;
-
 let facecamStream = null, facecamRecorder = null, facecamChunks = [];
 async function startFacecam(){
   if(!navigator.mediaDevices || !window.MediaRecorder){ toast("Camera recording is not supported in this browser."); return; }
@@ -1490,7 +1394,6 @@ function stopFacecam(){
   if(facecamStream){ facecamStream.getTracks().forEach(t=>t.stop()); facecamStream = null; }
 }
 window.stopFacecam = stopFacecam;
-
 document.addEventListener("visibilitychange", ()=>{
   if(document.hidden && state.focus.active){
     clearInterval(state.focus.timer); state.focus.active=false; state.focus.paused=false; state.focus.elapsed=0;
@@ -1498,7 +1401,6 @@ document.addEventListener("visibilitychange", ()=>{
     if(state.route==="focus") render();
   }
 });
-
 let _pickedFile = null;
 const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
 function onUploadFilePicked(input){
@@ -1515,7 +1417,6 @@ function onUploadFilePicked(input){
   if(label) label.innerHTML = `${ic('checkCircle')} ${file.name} (${Math.round(file.size/1024)} KB) — click to replace`;
 }
 window.onUploadFilePicked = onUploadFilePicked;
-
 async function doUploadResource(){
   const title = document.getElementById("uploadTitle").value;
   const description = document.getElementById("uploadDescription").value;
@@ -1569,7 +1470,6 @@ async function doUploadResource(){
   persistCatalog();
 }
 window.doUploadResource = doUploadResource;
-
 async function adminApprove(id, approve){
   const idx = ADMIN_PENDING.findIndex(r=>r.id===id);
   if(idx>-1){
@@ -1583,7 +1483,6 @@ async function adminApprove(id, approve){
   }
 }
 window.adminApprove = adminApprove;
-
 function adminResolveReport(id, penalize){
   const r = ADMIN_REPORTS.find(x=>x.id===id); if(!r) return;
   r.status="resolved";
@@ -1597,7 +1496,6 @@ function adminResolveReport(id, penalize){
   render();
 }
 window.adminResolveReport = adminResolveReport;
-
 async function submitReview(resId, rating){
   const u = state.user;
   if(!u.purchased.includes(resId)) return toast("Purchase this resource before submitting a review.");
@@ -1617,7 +1515,6 @@ async function submitReview(resId, rating){
   render();
 }
 window.submitReview = submitReview;
-
 async function loadResourceReviews(resId){
   if(!usingRealBackend) return;
   const { data } = await sb.from("resource_reviews").select("*, profiles(name)").eq("resource_id", resId).order("created_at",{ascending:false});
@@ -1625,13 +1522,10 @@ async function loadResourceReviews(resId){
   render();
 }
 window.loadResourceReviews = loadResourceReviews;
-
 function selectStar(resId, n){ state.pendingRating = state.pendingRating||{}; state.pendingRating[resId] = n; render(); }
 window.selectStar = selectStar;
-
 function updateConfig(key, value){ ADMIN_CONFIG[key] = Number(value)||0; toast(key+" updated to "+ADMIN_CONFIG[key]); }
 window.updateConfig = updateConfig;
-
 async function adminToggleUser(userId){
   if(!state.user?.isOwner) return;
   if(usingRealBackend){
@@ -1650,7 +1544,6 @@ async function adminToggleUser(userId){
   await loadAllUsers();
 }
 window.adminToggleUser = adminToggleUser;
-
 function startQuiz(resId, count, difficulty){
   const r = RESOURCES.find(x=>x.id===resId);
   const qs = AIService.generateQuiz(r, Number(count));
@@ -1672,12 +1565,10 @@ function submitQuiz(){
   nav("quizResult",{id:state.quiz.resourceId});
 }
 window.submitQuiz = submitQuiz;
-
 function toggleNotif(){ state.notifOpen=!state.notifOpen; if(state.notifOpen) state.notifications.forEach(n=>n.read=true); renderNavOnly(); }
 window.toggleNotif = toggleNotif;
 function doGlobalSearch(){ state.search = document.getElementById("globalSearch").value; nav("search"); }
 window.doGlobalSearch = doGlobalSearch;
-
 /* ---------------- RENDER HELPERS ---------------- */
 function fmtTime(ms){
   const s = Math.floor(ms/1000);
@@ -1702,7 +1593,6 @@ function resCard(r){
   </div>`;
 }
 function scoreColor(s){ return s>=85?"var(--green)": s>=70?"var(--cyan)":"var(--amber)"; }
-
 /* ---------------- VIEWS ---------------- */
 function navBar(){
   const u = state.user;
@@ -1733,7 +1623,6 @@ function renderNavOnly(){ const nb=document.querySelector('.navbar'); if(nb){ co
 function loopIcon(size){
   return `<svg width="${size}" height="${size}" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--violet)"/><stop offset="100%" stop-color="var(--cyan)"/></linearGradient></defs><circle cx="20" cy="20" r="16" fill="none" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="80 20"/><circle cx="20" cy="20" r="5" fill="url(#lg)"/></svg>`;
 }
-
 function viewLanding(){
   const loop = [["edit","Create"],["upload","Share"],["users","Collaborate"],["award","Earn"],["book","Learn"],["trending","Advance"]];
   return `${navBar()}
@@ -1763,11 +1652,9 @@ function viewLanding(){
   </div>
   ${footer()}`;
 }
-
 function footer(){
   return `<div class="footerbar">VidyaLoop Academic Platform · ${usingRealBackend? '<span style="color:var(--green);"><span class="status-dot" style="background:var(--green);"></span>Connected to Supabase Cloud</span>' : '<span style="color:var(--amber);"><span class="status-dot" style="background:var(--amber);"></span>Offline Sandbox Mode</span>'}</div>`;
 }
-
 function viewLogin(){
   return `${navBar()}<div class="authwrap"><div class="card authcard">
     <div style="text-align:center; margin-bottom:8px;">${loopIcon(38)}</div>
@@ -1781,7 +1668,6 @@ function viewLogin(){
     <p class="small muted" style="text-align:center; margin-top:16px;">New to VidyaLoop? <a href="#" onclick="event.preventDefault(); nav('signup')" style="color:var(--violet2); font-weight:600;">Create an account</a></p>
   </div></div>`;
 }
-
 async function resendSignupConfirmation(){
   if(!usingRealBackend || !sb) return toast("Connect Supabase to resend verification emails.");
   const email = (document.getElementById("signupEmail")?.value || "").trim().toLowerCase();
@@ -1791,7 +1677,6 @@ async function resendSignupConfirmation(){
   toast("Verification email dispatched.");
 }
 window.resendSignupConfirmation = resendSignupConfirmation;
-
 function viewSignup(){
   return `${navBar()}<div class="authwrap"><div class="card authcard">
     <div style="text-align:center; margin-bottom:8px;">${loopIcon(38)}</div>
@@ -1818,7 +1703,6 @@ function viewSignup(){
     <p class="small muted" style="text-align:center; margin-top:16px;">Already registered? <a href="#" onclick="event.preventDefault(); nav('login')" style="color:var(--violet2); font-weight:600;">Sign in</a></p>
   </div></div>`;
 }
-
 function viewDashboard(){
   const u = state.user;
   const recommended = RESOURCES.filter(r=>r.status==="approved").slice(0,4);
@@ -1856,7 +1740,6 @@ function viewDashboard(){
     </div>
   </div></div>${footer()}`;
 }
-
 function viewMarketplace(){
   const q = state.search?.toLowerCase()||"";
   let list = RESOURCES.filter(r=>r.status==="approved");
@@ -1884,7 +1767,6 @@ function viewMarketplace(){
     ${list.length? `<div class="grid cols-3">${list.map(resCard).join("")}</div>` : `<div class="empty"><div class="ic">${ic('folder','svg-ic-xl')}</div>No resources match the selected filters.</div>`}
   </div></div>${footer()}`;
 }
-
 function viewResource(id){
   const r = RESOURCES.find(x=>x.id===id);
   if(!r) return viewMarketplace();
@@ -1949,7 +1831,6 @@ function viewResource(id){
     </div>
   </div></div>${footer()}`;
 }
-
 function viewDoubts(compose){
   const list = DOUBTS.slice().sort((a,b)=>b.createdAt-a.createdAt);
   return `${navBar()}<div class="pagewrap"><div class="wrap">
@@ -1990,7 +1871,6 @@ function filteredDoubts(list){
   if(state.doubtSort==="trending") l = l.slice().sort((a,b)=>b.views-a.views);
   return l;
 }
-
 function viewDoubtDetail(id){
   const d = DOUBTS.find(x=>x.id===id);
   if(!d) return viewDoubts();
@@ -2024,7 +1904,6 @@ function viewDoubtDetail(id){
     </div>` : `<div class="card" style="margin-top:18px; text-align:center;"><a href="#" onclick="event.preventDefault(); nav('login')" style="color:var(--violet2); font-weight:600;">Sign in</a> to submit a solution.</div>`}
   </div></div>${footer()}`;
 }
-
 function viewAssistant(){
   return `${navBar()}<div class="pagewrap"><div class="wrap" style="max-width:820px;">
     <div class="section-title"><h2 style="display:flex; align-items:center; gap:8px;">${ic('bot','svg-ic-lg')} AI Study Assistant</h2></div>
@@ -2046,11 +1925,9 @@ function viewAssistant(){
 function renderChatLog(){
   const log = document.getElementById("chatlog");
   if(!log) return;
-  log.innerHTML = state.chat.map(m=>`<div class="msg ${m.role}">${m.text.replace(/
-/g,"<br>")}${m.resources?`<div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">${m.resources.map(r=>`<div onclick="nav('resource',{id:'${r.id}'})" style="cursor:pointer; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:12.5px;"><b>${r.title}</b><br><span class="muted">${r.aiScore}/100 · ${r.rating}★ · ${r.price} pts</span></div>`).join("")}</div>`:""}</div>`).join("");
+  log.innerHTML = state.chat.map(m=>`<div class="msg ${m.role}">${m.text.replace(/\n/g,"<br>")}${m.resources?`<div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">${m.resources.map(r=>`<div onclick="nav('resource',{id:'${r.id}'})" style="cursor:pointer; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:12.5px;"><b>${r.title}</b><br><span class="muted">${r.aiScore}/100 · ${r.rating}★ · ${r.price} pts</span></div>`).join("")}</div>`:""}</div>`).join("");
   log.scrollTop = log.scrollHeight;
 }
-
 function viewFocus(){
   const f = state.focus;
   const pct = f.active? Math.min(100,(f.elapsed/(45*60000))*100) : 0;
@@ -2124,7 +2001,6 @@ function renderFocusTimerOnly(){
   const c = document.querySelector(".timerCircle");
   if(t){ t.textContent = fmtTime(state.focus.elapsed); c.style.setProperty("--pct", Math.min(100,(state.focus.elapsed/(45*60000))*100)+"%"); }
 }
-
 function viewStore(){
   const u = state.user;
   return `${navBar()}<div class="pagewrap"><div class="wrap">
@@ -2144,7 +2020,6 @@ function viewStore(){
     ${u.redeemed.length? `<div class="card"><table><tr><th>Item</th><th>Points</th><th>Date</th></tr>${u.redeemed.slice().reverse().map(r=>`<tr><td>${r.name}</td><td class="mono">${r.cost} pts</td><td class="small muted">${new Date(r.ts).toLocaleDateString()}</td></tr>`).join("")}</table></div>` : `<div class="empty"><div class="ic">${ic('package','svg-ic-xl')}</div>No redemptions recorded yet.</div>`}
   </div></div>${footer()}`;
 }
-
 function viewStoreDashboard(){
   const s = state.myStore;
   return `${navBar()}<div class="pagewrap"><div class="wrap">
@@ -2194,7 +2069,6 @@ function viewStoreDashboard(){
     </div>
   </div></div>${footer()}`;
 }
-
 function viewStoreMarketplace(){
   const q = (state.search||"").toLowerCase();
   let list = state.storeMarketAll;
@@ -2217,7 +2091,6 @@ function viewStoreMarketplace(){
     </div>`).join("")}</div>` : `<div class="empty"><div class="ic">${ic('store','svg-ic-xl')}</div>No store listings available.</div>`}
   </div></div>${footer()}`;
 }
-
 function viewLibrary(){
   const u = state.user;
   const tab = state.libTab || "purchased";
@@ -2251,7 +2124,6 @@ function statusBadge(s){
   const [cls,label] = map[s]||["tag-muted",s];
   return `<span class="tag ${cls}">${label}</span>`;
 }
-
 function viewSeller(){
   const u = state.user;
   const myItems = RESOURCES.filter(r=>u.uploaded.includes(r.id));
@@ -2268,7 +2140,6 @@ function viewSeller(){
     </table></div>` : `<div class="empty"><div class="ic">${ic('upload','svg-ic-xl')}</div>Upload your first study resource to receive an automated quality evaluation.</div>`}
   </div></div>${footer()}`;
 }
-
 function viewSellerUpload(){
   return `${navBar()}<div class="pagewrap"><div class="wrap" style="max-width:640px;">
     <button class="btn btn-ghost btn-sm" style="margin-bottom:14px;" onclick="nav('seller')">← Back to Creator Studio</button>
@@ -2296,7 +2167,6 @@ function viewSellerUpload(){
     </div>
   </div></div>${footer()}`;
 }
-
 function viewSellerResult(id){
   const r = RESOURCES.find(x=>x.id===id);
   return `${navBar()}<div class="pagewrap"><div class="wrap" style="max-width:640px;">
@@ -2315,7 +2185,6 @@ function viewSellerResult(id){
     </div>
   </div></div>${footer()}`;
 }
-
 function viewAdmin(){
   const tab = state.adminTab || "moderation";
   const tabs = [["moderation","Moderation Queue"],["reports","Reports"],["users","User Directory"],["pricing","Pricing Rules"],
@@ -2394,14 +2263,12 @@ function viewAdmin(){
     ${body}
   </div></div>${footer()}`;
 }
-
 function viewStoreOrders(){
   return `${navBar()}<div class="pagewrap"><div class="wrap">
     <div class="section-title"><h2>Orders & Fulfillment</h2></div>
     <div class="empty"><div class="ic">${ic('package','svg-ic-xl')}</div>Direct physical product checkout is scheduled for upcoming release.</div>
   </div></div>${footer()}`;
 }
-
 function viewPremium(){
   const sub = state.subscription;
   const isActive = sub && sub.status==="active" && new Date(sub.expiry_date) > new Date();
@@ -2447,7 +2314,6 @@ function viewPremium(){
 }
 function startSubscribe(){ toast("Payment gateway integration is currently being finalized. No charge has been processed."); }
 window.startSubscribe = startSubscribe;
-
 function viewProfile(){
   const u = state.user;
   return `${navBar()}<div class="pagewrap"><div class="wrap" style="max-width:760px;">
@@ -2487,7 +2353,6 @@ function viewProfile(){
 }
 function saveBio(){ state.user.bio = document.getElementById("bioInput").value; state.editingBio = false; toast("Profile updated."); render(); }
 window.saveBio = saveBio;
-
 function viewQuizLibrary(){
   const u = state.user;
   const owned = RESOURCES.filter(r=>r.status==="approved" && u?.purchased.includes(r.id));
@@ -2547,7 +2412,6 @@ function viewQuizResult(){
     </div>`}).join("")}
   </div></div>${footer()}`;
 }
-
 function viewSearch(){
   const q = (state.search||"").toLowerCase();
   const resHits = RESOURCES.filter(r=>r.status==="approved" && (r.title.toLowerCase().includes(q)||r.subject.toLowerCase().includes(q)||r.chapter.toLowerCase().includes(q)));
@@ -2560,7 +2424,6 @@ function viewSearch(){
     <div class="card">${doubtHits.length? doubtHits.map(d=>`<div style="padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="nav('doubtDetail',{id:'${d.id}'})">${d.title} <span class="small muted">· ${d.subject}</span></div>`).join("") : `<div class="empty">No matching questions.</div>`}</div>
   </div></div>${footer()}`;
 }
-
 async function hydrateResourceFile(id){
   const r = RESOURCES.find(x=>x.id===id);
   if(!r || !r.hasFile || !state.user) return;
@@ -2570,7 +2433,7 @@ async function hydrateResourceFile(id){
   if(!box) return;
   const url = await getResourceFileUrl(r);
   if(!url){ box.innerHTML = '<div class="small muted">Unable to retrieve attached document.</div>'; return; }
-  const safeUrl = url.replace(/"/g,'&quot;');
+  const safeUrl = url.replace(/"/g,'"');
   box.innerHTML = (r.fileType||"").startsWith("image/")
     ? `<img src="${safeUrl}" alt="Resource document" style="max-width:100%; max-height:800px; object-fit:contain; border-radius:8px; display:block; margin:auto;">`
       + `<div style="margin-top:10px;"><button class="btn btn-outline btn-sm" type="button" onclick="openResourceFile('${id}')">Open Full Resolution</button></div>`
@@ -2578,7 +2441,6 @@ async function hydrateResourceFile(id){
       + `<div style="margin-top:10px;"><button class="btn btn-outline btn-sm" type="button" onclick="openResourceFile('${id}')">Download / Open PDF</button></div>`;
 }
 window.hydrateResourceFile = hydrateResourceFile;
-
 function render(){
   document.documentElement.setAttribute("data-theme", state.theme);
   const app = document.getElementById("app");
@@ -2621,7 +2483,6 @@ function render(){
   }
   scheduleSave();
 }
-
 let restoringSession = false;
 async function restoreSupabaseSession(){
   if(!usingRealBackend || !sb || state.user || restoringSession) return !!state.user;
@@ -2661,7 +2522,6 @@ async function restoreSupabaseSession(){
   }catch(e){ return false; }
   finally{ restoringSession = false; }
 }
-
 if(usingRealBackend && sb){
   sb.auth.onAuthStateChange((event, session)=>{
     if((event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") && session && !state.user && !restoringSession){
@@ -2669,7 +2529,6 @@ if(usingRealBackend && sb){
     }
   });
 }
-
 async function boot(){
   try{
     if(usingRealBackend){
